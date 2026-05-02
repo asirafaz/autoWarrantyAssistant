@@ -1,0 +1,166 @@
+<!-- accountAssetList.html -->
+<template>
+    <lightning-card>
+        <div slot="title" class="card-title">
+            <lightning-icon icon-name="standard:asset_object" size="small"></lightning-icon>
+            <span class="slds-m-left_x-small">Assets</span>
+            <template if:true={totalCount}>
+                <span class="count-pill">{totalCount}</span>
+            </template>
+        </div>
+
+        <!-- <div slot="actions">
+            <lightning-input
+                type="search"
+                placeholder="Search assets..."
+                variant="label-hidden"
+                label="Search"
+                onchange={handleSearch}
+                class="search-input">
+            </lightning-input>
+        </div> -->
+
+        <!-- Loading -->
+        <template if:true={isLoading}>
+            <div class="slds-is-relative slds-p-around_large">
+                <lightning-spinner alternative-text="Loading assets" size="small"></lightning-spinner>
+            </div>
+        </template>
+
+        <template if:false={isLoading}>
+
+            <!-- Error -->
+            <template if:true={error}>
+                <div class="error-box">
+                    <lightning-icon icon-name="utility:error" size="x-small"></lightning-icon>
+                    <span class="slds-m-left_x-small">{error}</span>
+                </div>
+            </template>
+
+            <!-- Has assets -->
+            <template if:true={hasAssets}>
+
+                <!-- Summary strip -->
+                <!-- <div class="summary-strip">
+                    <div class="summary-item">
+                        <span class="summary-num">{activeCount}</span>
+                        <span class="summary-lbl">Active</span>
+                    </div>
+                    <div class="summary-divider"></div>
+                    <div class="summary-item">
+                        <span class="summary-num">{installedCount}</span>
+                        <span class="summary-lbl">Installed</span>
+                    </div>
+                    <div class="summary-divider"></div>
+                    <div class="summary-item">
+                        <span class="summary-num">{purchasedCount}</span>
+                        <span class="summary-lbl">Purchased</span>
+                    </div>
+                    <div class="summary-divider"></div>
+                    <div class="summary-item">
+                        <span class="summary-num">{totalCount}</span>
+                        <span class="summary-lbl">Total</span>
+                    </div>
+                </div> -->
+
+                <!-- Asset cards grid -->
+                <div class="asset-grid">
+                    <template for:each={filteredAssets} for:item="asset">
+                        <div key={asset.Id} class="asset-card" onclick={handleAssetClick} data-id={asset.Id}>
+
+                            <!-- Card top -->
+                            <div class="asset-card-top">
+                                <div class="asset-icon">
+                                    <lightning-icon icon-name="standard:asset_object" size="small"></lightning-icon>
+                                </div>
+                                <div class="asset-main">
+                                    <div class="asset-name">{asset.Name}</div>
+                                    <div class="asset-product">{asset.Product2.Name}</div>
+                                </div>
+                                <span class={asset.statusClass}>{asset.Status}</span>
+                            </div>
+
+                            <!-- Card fields -->
+                            <div class="asset-fields">
+                                <div class="asset-field">
+                                    <span class="af-label">Serial number</span>
+                                    <span class="af-value mono">{asset.SerialNumber}</span>
+                                </div>
+                                <div class="asset-field">
+                                    <span class="af-label">Install date</span>
+                                    <span class="af-value">
+                                        <lightning-formatted-date-time
+                                            value={asset.InstallDate}
+                                            year="numeric"
+                                            month="short"
+                                            day="2-digit">
+                                        </lightning-formatted-date-time>
+                                    </span>
+                                </div>
+                                <div class="asset-field">
+                                    <span class="af-label">Purchase date</span>
+                                    <span class="af-value">
+                                        <lightning-formatted-date-time
+                                            value={asset.PurchaseDate}
+                                            year="numeric"
+                                            month="short"
+                                            day="2-digit">
+                                        </lightning-formatted-date-time>
+                                    </span>
+                                </div>
+                                <div class="asset-field">
+                                    <span class="af-label">Usage end date</span>
+                                    <span class={asset.expiryClass}>
+                                        <lightning-formatted-date-time
+                                            value={asset.UsageEndDate}
+                                            year="numeric"
+                                            month="short"
+                                            day="2-digit">
+                                        </lightning-formatted-date-time>
+                                    </span>
+                                </div>
+                                <div class="asset-field">
+                                    <span class="af-label">Quantity</span>
+                                    <span class="af-value">{asset.Quantity}</span>
+                                </div>
+                                <div class="asset-field">
+                                    <span class="af-label">Price</span>
+                                    <span class="af-value">
+                                        <lightning-formatted-number
+                                            value={asset.Price}
+                                            format-style="currency"
+                                            currency-code="INR"
+                                            maximum-fraction-digits="0">
+                                        </lightning-formatted-number>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Card footer -->
+                            <template if:true={asset.Description}>
+                                <div class="asset-desc">{asset.Description}</div>
+                            </template>
+
+                        </div>
+                    </template>
+                </div>
+
+                <!-- Footer -->
+                <div class="list-footer">
+                    <span class="footer-text">Showing {filteredAssets.length} of {totalCount} assets</span>
+                </div>
+
+            </template>
+
+            <!-- Empty state -->
+            <template if:false={hasAssets}>
+                <div class="empty-state">
+                    <lightning-icon icon-name="standard:asset_object" size="large"></lightning-icon>
+                    <p class="empty-title">No assets found</p>
+                    <p class="empty-sub">No assets are linked to this account.</p>
+                </div>
+            </template>
+
+        </template>
+    </lightning-card>
+</template>

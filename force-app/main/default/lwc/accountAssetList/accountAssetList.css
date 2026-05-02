@@ -1,0 +1,207 @@
+/* accountAssetList.css */
+
+.card-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 600;
+}
+.count-pill {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 1px 8px;
+    border-radius: 20px;
+    background: #f0f0f0;
+    color: #5a6a7e;
+    margin-left: 2px;
+}
+.search-input { width: 200px; }
+
+/* Summary strip */
+.summary-strip {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid #e5e5e5;
+    background: #f8f9fa;
+    gap: 0;
+}
+.summary-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    gap: 2px;
+}
+.summary-num {
+    font-size: 20px;
+    font-weight: 700;
+    color: #032d60;
+}
+.summary-lbl {
+    font-size: 11px;
+    color: #8899aa;
+}
+.summary-divider {
+    width: 1px;
+    height: 32px;
+    background: #e5e5e5;
+}
+
+/* Asset grid */
+.asset-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 12px;
+    padding: 14px 16px;
+}
+
+/* Individual asset card */
+.asset-card {
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    padding: 14px;
+    cursor: pointer;
+    transition: border-color 0.15s;
+}
+.asset-card:hover {
+    border-color: #378ADD;
+    background: #fafcff;
+}
+
+/* Card top */
+.asset-card-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+.asset-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: #e8f0fe;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.asset-main { flex: 1; min-width: 0; }
+.asset-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #032d60;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.asset-product {
+    font-size: 12px;
+    color: #5a6a7e;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top: 2px;
+}
+
+/* Status badges */
+.status-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 20px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+.status-purchased  { background: #e8f0fe; color: #0c447c; }
+.status-shipped    { background: #faeeda; color: #633806; }
+.status-installed  { background: #eaf3de; color: #27500a; }
+.status-registered { background: #e1f5ee; color: #085041; }
+.status-obsolete   { background: #f4f6f9; color: #5a6a7e; }
+.status-default    { background: #f4f6f9; color: #5a6a7e; }
+
+/* Asset fields */
+.asset-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border-top: 1px solid #f0f0f0;
+}
+.asset-field {
+    display: flex;
+    flex-direction: column;
+    padding: 7px 0;
+    border-bottom: 1px solid #f0f0f0;
+    padding-right: 8px;
+}
+.asset-field:nth-child(even) {
+    padding-right: 0;
+    padding-left: 8px;
+    border-left: 1px solid #f0f0f0;
+}
+.af-label {
+    font-size: 10px;
+    color: #8899aa;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-bottom: 2px;
+}
+.af-value {
+    font-size: 12px;
+    color: #032d60;
+}
+.mono {
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+}
+
+/* Expiry highlights */
+.text-danger  { color: #A32D2D; font-weight: 600; }
+.text-warning { color: #854F0B; font-weight: 600; }
+
+/* Description */
+.asset-desc {
+    font-size: 12px;
+    color: #5a6a7e;
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid #f0f0f0;
+    line-height: 1.5;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Footer */
+.list-footer {
+    padding: 10px 16px;
+    border-top: 1px solid #e5e5e5;
+    background: #f8f9fa;
+}
+.footer-text { font-size: 12px; color: #8899aa; }
+
+/* Error */
+.error-box {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    background: #fcebeb;
+    color: #791f1f;
+    font-size: 13px;
+    margin: 8px 16px;
+    border-radius: 8px;
+}
+
+/* Empty state */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 48px 24px;
+}
+.empty-title { font-size: 15px; font-weight: 600; color: #032d60; }
+.empty-sub   { font-size: 13px; color: #8899aa; }

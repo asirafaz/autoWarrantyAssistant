@@ -1,0 +1,148 @@
+<!-- personAccountCard.html -->
+<template>
+    <template if:true={isLoading}>
+        <div class="slds-is-relative slds-p-around_large">
+            <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+        </div>
+    </template>
+
+    <template if:false={isLoading}>
+        <template if:true={error}>
+            <div class="error-box">
+                <lightning-icon icon-name="utility:error" size="x-small"></lightning-icon>
+                <span class="slds-m-left_x-small">{error}</span>
+            </div>
+        </template>
+
+        <template if:true={account}>
+            <div class="card-wrapper">
+
+                <!-- Header -->
+                <div class="card-header">
+                    <div class="avatar">{initials}</div>
+                    <div class="header-content">
+                        <div class="account-name">{account.Name}</div>
+                        <div class="account-title">{account.PersonTitle}</div>
+                        <div class="badge-row">
+                            <span class="badge badge-green">Active</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Details -->
+                <div class="section-body">
+                    <div class="section-label">Contact details</div>
+
+                    <div class="field-row">
+                        <span class="field-label">Phone</span>
+                        <lightning-formatted-phone value={account.Phone} class="field-value"></lightning-formatted-phone>
+                    </div>
+                    <div class="field-row">
+                        <span class="field-label">Email</span>
+                        <lightning-formatted-email value={account.PersonEmail} class="field-value link"></lightning-formatted-email>
+                    </div>
+                    <template if:true={account.PersonBirthdate}>
+                        <div class="field-row">
+                            <span class="field-label">Date of birth</span>
+                            <lightning-formatted-date-time
+                                value={account.PersonBirthdate}
+                                year="numeric"
+                                month="long"
+                                day="2-digit"
+                                class="field-value">
+                            </lightning-formatted-date-time>
+                        </div>
+                    </template>
+                    <!-- <div class="field-row">
+                        <span class="field-label">Account owner</span>
+                        <div class="owner-row">
+                            <div class="owner-avatar">{ownerInitials}</div>
+                            <span class="field-value">{account.Owner.Name}</span>
+                        </div>
+                    </div> -->
+                </div>
+
+                <!-- Address -->
+                <!-- <div class="section-body">
+                    <div class="section-label">Address</div>
+
+                    <div class="field-row field-row-top">
+                        <span class="field-label">Mailing address</span>
+                        <div class="field-value address-block">
+                            <template if:true={mailingStreet}>
+                                <span>{account.PersonMailingStreet}</span>
+                            </template>
+                            <span>{mailingCityState}</span>
+                            <template if:true={account.PersonMailingCountry}>
+                                <span>{account.PersonMailingCountry}</span>
+                            </template>
+                        </div>
+                    </div>
+                    <template if:true={account.PersonOtherCity}>
+                        <div class="field-row">
+                            <span class="field-label">Other city</span>
+                            <span class="field-value">{otherCityState}</span>
+                        </div>
+                    </template>
+                </div> -->
+
+                <!-- Account Information -->
+                <div class="section-body">
+                    <div class="section-label">Account information</div>
+
+                    <template if:true={account.AccountNumber}>
+                        <div class="field-row">
+                            <span class="field-label">Account number</span>
+                            <span class="field-value mono">{account.AccountNumber}</span>
+                        </div>
+                    </template>
+                    <template if:true={account.Industry}>
+                        <div class="field-row">
+                            <span class="field-label">Industry</span>
+                            <span class="field-value">{account.Industry}</span>
+                        </div>
+                    </template>
+                    <template if:true={account.Rating}>
+                        <div class="field-row">
+                            <span class="field-label">Rating</span>
+                            <span class="field-value">{account.Rating}</span>
+                        </div>
+                    </template>
+                    <div class="field-row">
+                        <span class="field-label">Created date</span>
+                        <lightning-formatted-date-time
+                            value={account.CreatedDate}
+                            year="numeric"
+                            month="short"
+                            day="2-digit"
+                            class="field-value">
+                        </lightning-formatted-date-time>
+                    </div>
+                    <template if:true={account.Description}>
+                        <div class="field-row field-row-top">
+                            <span class="field-label">Description</span>
+                            <span class="field-value field-desc">{account.Description}</span>
+                        </div>
+                    </template>
+                </div>
+
+                <!-- Footer -->
+                <div class="card-footer">
+                    <span class="footer-meta">Last modified · {lastModified}</span>
+                    <div class="footer-actions">
+                        <lightning-button
+                            label="Edit"
+                            onclick={handleEdit}>
+                        </lightning-button>
+                        <lightning-button
+                            label="New claim"
+                            variant="brand"
+                            onclick={handleNewClaim}>
+                        </lightning-button>
+                    </div>
+                </div>
+
+            </div>
+        </template>
+    </template>
+</template>
